@@ -4,7 +4,11 @@
 
 [Leia em português](README.pt-BR.md)
 
-<!-- Screenshots: add 2–3 images to docs/ and reference them here, e.g. ![Measure](docs/measure.png) -->
+![Home](docs/home.png)
+
+| Tweaks | What we don't do |
+|---|---|
+| ![Tweaks](docs/tweaks.png) | ![What we don't do](docs/myths.png) |
 
 Most "FPS boosters" sell placebo, and some disable security features that anti-cheats like Vanguard and FACEIT rely on. Afina takes the opposite approach: a short list of tweaks, each labeled with how much you can actually expect from it, every change reversible, and a built-in benchmark so you can check the result yourself.
 
@@ -33,7 +37,11 @@ Most "FPS boosters" sell placebo, and some disable security features that anti-c
 
 C# · .NET 10 · WPF · MVVM (CommunityToolkit.Mvvm) · Win32 power & registry APIs · WMI · Intel PresentMon · xUnit
 
-## Run
+## Download
+
+Grab the latest `afina-win-x64.zip` from [Releases](https://github.com/edusalman/afina/releases), unzip it and run `Afina.exe` (Windows 10/11, no .NET install needed). Decline the administrator prompt to explore it in read-only mode.
+
+## Run from source
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File scripts\get-presentmon.ps1
