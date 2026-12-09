@@ -1,0 +1,30 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <AssemblyName>Afina</AssemblyName>
+    <RootNamespace>Afina.App</RootNamespace>
+    <Product>Afina</Product>
+    <Version>0.1.0</Version>
+    <!-- Drawn by Gemini (Assets/afina.svg), built with scripts/make-icon.py. The window takes it from the exe. -->
+    <ApplicationIcon>Assets\afina.ico</ApplicationIcon>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Afina.Core\Afina.Core.csproj" />
+  </ItemGroup>
+
+  <!-- Intel PresentMon (MIT), fetched by scripts/get-presentmon.ps1, shipped next to Afina.exe. -->
+  <ItemGroup Condition="Exists('..\..\tools\presentmon\PresentMon.exe')">
+    <None Include="..\..\tools\presentmon\PresentMon.exe" Link="tools\PresentMon.exe" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Afina.App/Afina.App.csproj" />
+    <Project Path="src/Afina.Core/Afina.Core.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Afina.Core.Tests/Afina.Core.Tests.csproj" />
+  </Folder>
+</Solution>

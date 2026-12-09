@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <!-- Afina icon, drawn by Gemini. scripts/make-icon.py turns it into afina.ico. -->
+  <rect x="12" y="12" width="232" height="232" rx="52" ry="52" fill="#3DDC97"/>
+  <path d="M 115 54 L 141 54 L 212 202 L 184 202 L 128 84 L 72 202 L 44 202 Z" fill="#05200F"/>
+  <path d="M 78 154 L 109 154 L 122 126 L 134 176 L 147 154 L 178 154" fill="none" stroke="#05200F"
+        stroke-width="14" stroke-linecap="butt" stroke-linejoin="round"/>
+</svg>

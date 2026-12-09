@@ -1,0 +1,9 @@
+bin/
+obj/
+.vs/
+*.user
+TestResults/
+
+# Downloaded by scripts/get-presentmon.ps1
+tools/presentmon/*.exe
+tools/presentmon/*.download

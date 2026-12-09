@@ -1,0 +1,238 @@
+<UserControl x:Class="Afina.App.Views.MeasureView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:c="clr-namespace:Afina.App.Controls">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="40,34,40,40">
+            <TextBlock Text="Medir" Style="{StaticResource H1}"/>
+            <TextBlock Style="{StaticResource MutedText}" Margin="0,6,0,0"
+                       Text="Grave o FPS de verdade do jogo, antes e depois dos ajustes. Se um ajuste não muda o número aqui, ele não fez diferença no seu PC."/>
+
+            <Border Style="{StaticResource Card}" Padding="16,12" Margin="0,18,0,0" BorderBrush="{StaticResource Warn}"
+                    Visibility="{Binding Unavailable, Converter={StaticResource NullToCollapsed}}">
+                <TextBlock Text="{Binding Unavailable}" Style="{StaticResource Body}" Foreground="{StaticResource Warn}"/>
+            </Border>
+
+            <!-- Setup -->
+            <Border Style="{StaticResource Card}" Padding="24,20" Margin="0,18,0,0">
+                <StackPanel>
+                    <DockPanel>
+                        <Button DockPanel.Dock="Right" Style="{StaticResource GhostButton}" Command="{Binding LoadGamesCommand}"
+                                IsEnabled="{Binding Idle}">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="&#xE72C;" Style="{StaticResource Icon}" FontSize="12" Margin="0,0,8,0" VerticalAlignment="Center"/>
+                                <TextBlock Text="Atualizar"/>
+                            </StackPanel>
+                        </Button>
+                        <StackPanel>
+                            <TextBlock Text="1. Abra o jogo e escolha ele aqui" Style="{StaticResource Body}" FontWeight="SemiBold"/>
+                            <TextBlock Text="Janelas abertas agora. Jogos conhecidos aparecem primeiro." Style="{StaticResource SmallMuted}" Margin="0,2,0,0"/>
+                        </StackPanel>
+                    </DockPanel>
+                    <ListBox ItemsSource="{Binding Games}" SelectedItem="{Binding SelectedGame}" Style="{StaticResource PlainList}"
+                             ItemContainerStyle="{StaticResource PickItem}" MaxHeight="232" Margin="0,12,0,0"
+                             IsEnabled="{Binding Idle}">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <StackPanel>
+                                    <TextBlock Text="{Binding Title}" Style="{StaticResource Body}" TextTrimming="CharacterEllipsis"/>
+                                    <TextBlock Text="{Binding Detail}" Style="{StaticResource SmallMuted}"/>
+                                </StackPanel>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                    <TextBlock Text="Nenhuma janela encontrada. Abra o jogo e clique em Atualizar." Margin="0,8,0,0">
+                        <TextBlock.Style>
+                            <Style TargetType="TextBlock" BasedOn="{StaticResource SmallMuted}">
+                                <Setter Property="Visibility" Value="Collapsed"/>
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding Games.Count}" Value="0">
+                                        <Setter Property="Visibility" Value="Visible"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </TextBlock.Style>
+                    </TextBlock>
+
+                    <Grid Margin="0,20,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="Auto"/>
+                            <ColumnDefinition Width="28"/>
+                            <ColumnDefinition/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel>
+                            <TextBlock Text="2. Quanto tempo" Style="{StaticResource Body}" FontWeight="SemiBold"/>
+                            <ItemsControl ItemsSource="{Binding Durations}" Margin="0,10,0,0"
+                                          IsEnabled="{Binding Idle}">
+                                <ItemsControl.ItemsPanel>
+                                    <ItemsPanelTemplate>
+                                        <StackPanel Orientation="Horizontal"/>
+                                    </ItemsPanelTemplate>
+                                </ItemsControl.ItemsPanel>
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <RadioButton Style="{StaticResource ChipRadio}" GroupName="Duration"
+                                                     Content="{Binding Label}" IsChecked="{Binding IsSelected}"/>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </StackPanel>
+                        <StackPanel Grid.Column="2">
+                            <TextBlock Text="3. Nome (opcional)" Style="{StaticResource Body}" FontWeight="SemiBold"/>
+                            <TextBox Text="{Binding Label, UpdateSourceTrigger=PropertyChanged}" Margin="0,8,0,0" MaxLength="40"
+                                     IsEnabled="{Binding Idle}"
+                                     ToolTip="Ex.: antes dos ajustes, depois do Modo Jogo"/>
+                        </StackPanel>
+                    </Grid>
+
+                    <TextBlock Style="{StaticResource SmallMuted}" Margin="0,18,0,0" TextWrapping="Wrap"
+                               Text="Depois de clicar em Medir você tem 5 s para voltar ao jogo. Para comparar direito, jogue sempre o mesmo trecho (o mesmo mapa, a mesma rota, ou um replay)."/>
+
+                    <DockPanel Margin="0,16,0,0">
+                        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                            <Button Content="Cancelar" Command="{Binding CancelCommand}" Margin="0,0,8,0"
+                                    Visibility="{Binding Running, Converter={StaticResource BoolToVis}}"/>
+                            <Button Style="{StaticResource PrimaryButton}" Command="{Binding StartCommand}" Padding="24,10">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="&#xE768;" Style="{StaticResource Icon}" FontSize="12" Foreground="{StaticResource AccentInk}"
+                                               Margin="0,0,8,0" VerticalAlignment="Center"/>
+                                    <TextBlock Text="Medir"/>
+                                </StackPanel>
+                            </Button>
+                        </StackPanel>
+                        <StackPanel VerticalAlignment="Center" Margin="0,0,20,0">
+                            <TextBlock Text="{Binding Status}" Style="{StaticResource Body}"
+                                       Visibility="{Binding Status, Converter={StaticResource NullToCollapsed}}"/>
+                            <ProgressBar Style="{StaticResource SlimProgress}" Value="{Binding Progress}" Maximum="100" Margin="0,8,0,0"
+                                         Visibility="{Binding Running, Converter={StaticResource BoolToVis}}"/>
+                        </StackPanel>
+                    </DockPanel>
+                </StackPanel>
+            </Border>
+
+            <!-- Result -->
+            <Border Style="{StaticResource Card}" Padding="24,20" Margin="0,12,0,0"
+                    Visibility="{Binding Current, Converter={StaticResource NullToCollapsed}}">
+                <StackPanel DataContext="{Binding Current}">
+                    <DockPanel>
+                        <TextBlock DockPanel.Dock="Right" Text="{Binding DateText}" Style="{StaticResource SmallMuted}" VerticalAlignment="Center"/>
+                        <TextBlock Text="{Binding Title}" Style="{StaticResource H2}" TextTrimming="CharacterEllipsis"/>
+                    </DockPanel>
+                    <TextBlock Text="{Binding Summary}" Style="{StaticResource SmallMuted}" Margin="0,2,0,0"/>
+
+                    <UniformGrid Columns="4" Margin="0,18,0,0">
+                        <StackPanel>
+                            <TextBlock Text="FPS MÉDIO" Style="{StaticResource Overline}"/>
+                            <TextBlock Text="{Binding Avg}" Style="{StaticResource StatValue}" Foreground="{StaticResource Accent}"/>
+                        </StackPanel>
+                        <StackPanel>
+                            <TextBlock Text="1% LOW" Style="{StaticResource Overline}" ToolTip="O FPS dos 1% piores quadros. É o que você sente como travadinha."/>
+                            <TextBlock Text="{Binding Low1}" Style="{StaticResource StatValue}"/>
+                        </StackPanel>
+                        <StackPanel>
+                            <TextBlock Text="0,1% LOW" Style="{StaticResource Overline}" ToolTip="Os piores picos. Varia mais de uma medição para outra."/>
+                            <TextBlock Text="{Binding Low01}" Style="{StaticResource StatValue}"/>
+                        </StackPanel>
+                        <StackPanel>
+                            <TextBlock Text="FRAME TIME (MS)" Style="{StaticResource Overline}"/>
+                            <TextBlock Text="{Binding FrameTime}" Style="{StaticResource StatValue}"/>
+                        </StackPanel>
+                    </UniformGrid>
+
+                    <Border Margin="0,14,0,0" Padding="10,10" CornerRadius="10" Background="{StaticResource Field}"
+                            Visibility="{Binding Delta, Converter={StaticResource NullToCollapsed}}">
+                        <StackPanel>
+                            <TextBlock Text="{Binding Delta}" FontSize="14" FontWeight="SemiBold">
+                                <TextBlock.Style>
+                                    <Style TargetType="TextBlock">
+                                        <Setter Property="Foreground" Value="{StaticResource Muted}"/>
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding DeltaTone}" Value="1">
+                                                <Setter Property="Foreground" Value="{StaticResource Accent}"/>
+                                            </DataTrigger>
+                                            <DataTrigger Binding="{Binding DeltaTone}" Value="-1">
+                                                <Setter Property="Foreground" Value="{StaticResource Bad}"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </TextBlock.Style>
+                            </TextBlock>
+                            <TextBlock Text="{Binding DeltaHint}" Style="{StaticResource SmallMuted}" Margin="0,2,0,0"/>
+                        </StackPanel>
+                    </Border>
+
+                    <TextBlock Text="TEMPO DE CADA QUADRO (MAIS BAIXO E RETO = MELHOR)" Style="{StaticResource Overline}" Margin="0,20,0,8"/>
+                    <Border CornerRadius="10" Background="{StaticResource Field}" Padding="8">
+                        <c:FrameTimeChart Values="{Binding Chart}" Height="170"/>
+                    </Border>
+
+                    <TextBlock Text="{Binding Bottleneck}" Style="{StaticResource Body}" Margin="0,16,0,0"/>
+                    <TextBlock Text="{Binding PresentMode}" Style="{StaticResource MutedText}" Margin="0,6,0,0"
+                               Visibility="{Binding PresentMode, Converter={StaticResource NullToCollapsed}}"/>
+                    <TextBlock Text="{Binding ClickToPhoton}" Style="{StaticResource MutedText}" Margin="0,6,0,0"
+                               Visibility="{Binding ClickToPhoton, Converter={StaticResource NullToCollapsed}}"/>
+                </StackPanel>
+            </Border>
+
+            <!-- History -->
+            <TextBlock Text="HISTÓRICO" Style="{StaticResource Overline}" Margin="2,30,0,10"/>
+            <TextBlock Text="Nenhuma medição ainda." Margin="2,0,0,0">
+                <TextBlock.Style>
+                    <Style TargetType="TextBlock" BasedOn="{StaticResource SmallMuted}">
+                        <Setter Property="Visibility" Value="Collapsed"/>
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding History.Count}" Value="0">
+                                <Setter Property="Visibility" Value="Visible"/>
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </TextBlock.Style>
+            </TextBlock>
+            <ItemsControl ItemsSource="{Binding History}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Border Style="{StaticResource Card}" Padding="18,12" Margin="0,0,0,6">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition/>
+                                    <ColumnDefinition Width="Auto"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Margin="0,0,16,0">
+                                    <TextBlock Text="{Binding Title}" Style="{StaticResource Body}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
+                                    <TextBlock Style="{StaticResource SmallMuted}" Margin="0,2,0,0">
+                                        <Run Text="{Binding DateText, Mode=OneWay}"/><Run Text="  ·  "/><Run Text="{Binding Avg, Mode=OneWay}"/><Run Text=" FPS médio  ·  "/><Run Text="{Binding Low1, Mode=OneWay}"/><Run Text=" no 1% low"/>
+                                    </TextBlock>
+                                    <TextBlock Text="{Binding Delta}" FontSize="12" Margin="0,3,0,0"
+                                               Visibility="{Binding Delta, Converter={StaticResource NullToCollapsed}}">
+                                        <TextBlock.Style>
+                                            <Style TargetType="TextBlock">
+                                                <Setter Property="Foreground" Value="{StaticResource Muted}"/>
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding DeltaTone}" Value="1">
+                                                        <Setter Property="Foreground" Value="{StaticResource Accent}"/>
+                                                    </DataTrigger>
+                                                    <DataTrigger Binding="{Binding DeltaTone}" Value="-1">
+                                                        <Setter Property="Foreground" Value="{StaticResource Bad}"/>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </TextBlock.Style>
+                                    </TextBlock>
+                                </StackPanel>
+                                <Button Grid.Column="1" Content="Ver" Style="{StaticResource GhostButton}" Margin="0,0,6,0" VerticalAlignment="Center"
+                                        Command="{Binding DataContext.ShowCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                        CommandParameter="{Binding}"/>
+                                <Button Grid.Column="2" Style="{StaticResource GhostButton}" VerticalAlignment="Center" ToolTip="Apagar"
+                                        Command="{Binding DataContext.DeleteCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                        CommandParameter="{Binding}">
+                                    <TextBlock Text="&#xE74D;" Style="{StaticResource Icon}" FontSize="13"/>
+                                </Button>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>
